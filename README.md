@@ -1,3 +1,48 @@
+# ClinicalGap (MVP)
+
+Public browsing + login-required submissions + admin approval (Connor) using Next.js + Supabase.
+
+## 1) Create Supabase backend
+
+- Create a new Supabase project
+- In Supabase dashboard → **SQL Editor** → run:
+  - `supabase/schema.sql`
+  - (optional) `supabase/seed.sql` to add a few starter problems
+
+## 2) Configure environment variables
+
+Copy `.env.local.example` → `.env.local` and fill in:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_URL` (same as public URL)
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only)
+- `ADMIN_EMAIL` (your email)
+
+## 3) Run locally
+
+```bash
+cd clinicalgap
+npm run dev
+```
+
+Open:
+- `/` landing
+- `/problems` browse (public)
+- `/submit` (requires login)
+- `/admin` (requires login; only `ADMIN_EMAIL` can approve/reject)
+
+## 4) Deploy to Vercel (free)
+
+- Import the `clinicalgap` folder into Vercel (set **Root Directory** to `clinicalgap`)
+- Add the same environment variables in Vercel project settings
+- Deploy
+
+## Notes
+
+- Submissions are inserted as `status = 'pending'` and aren’t visible publicly until approved.
+- “Raise your hand” (interest requests) is public and stored in `interest_requests` with RLS preventing reads (protect emails). You can view them directly in Supabase table editor for now.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
