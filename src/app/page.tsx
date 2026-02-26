@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
+import { FeaturedProblemsStrip } from "@/components/FeaturedProblemsStrip";
 
 export default function Home() {
   return (
@@ -28,9 +29,9 @@ export default function Home() {
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6">
-            People want to build things.
+            People want to build.
             <br />
-            <span className="gradient-text">They don&apos;t know where to start.</span>
+            <span className="gradient-text">Start from a real problem.</span>
           </h1>
 
           <p className="text-xl text-gray-500 max-w-2xl mx-auto mb-12 leading-relaxed">
@@ -41,28 +42,28 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-16">
             <Link
               href="/problems"
-              className="group flex flex-col items-center gap-3 p-6 bg-white rounded-2xl border-2 border-gray-200 hover:border-brand-500 hover:shadow-lg hover:shadow-brand-100 transition-all"
+              className="group flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-brand-600 bg-brand-600 hover:bg-brand-700 hover:border-brand-700 shadow-lg shadow-brand-600/30 transition-all text-white"
             >
-              <div className="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center group-hover:bg-brand-100 transition">
-                <svg className="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition">
+                <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </div>
-              <div className="text-lg font-bold">Find a Problem</div>
-              <div className="text-sm text-gray-500">Browse problems and join a team</div>
+              <div className="text-lg font-bold">Find a problem</div>
+              <div className="text-sm text-white/80">Browse the database</div>
             </Link>
 
             <Link
               href="/submit"
-              className="group flex flex-col items-center gap-3 p-6 bg-white rounded-2xl border-2 border-gray-200 hover:border-mint-500 hover:shadow-lg hover:shadow-mint-100 transition-all"
+              className="group flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-mint-600 bg-mint-600 hover:bg-mint-700 hover:border-mint-700 shadow-lg shadow-mint-600/30 transition-all text-white"
             >
-              <div className="w-14 h-14 rounded-2xl bg-mint-50 flex items-center justify-center group-hover:bg-mint-100 transition">
-                <svg className="w-7 h-7 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition">
+                <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
                 </svg>
               </div>
-              <div className="text-lg font-bold">Submit a Problem</div>
-              <div className="text-sm text-gray-500">Share what you&apos;ve seen in clinic</div>
+              <div className="text-lg font-bold">Submit a problem</div>
+              <div className="text-sm text-white/80">Share what you&apos;ve seen in clinic</div>
             </Link>
           </div>
 
@@ -87,12 +88,15 @@ export default function Home() {
         </div>
       </section>
 
+      <FeaturedProblemsStrip />
+
       <section id="why-submit" className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-3">You&apos;re not giving away an idea. You&apos;re recruiting a team.</h2>
+            <h2 className="text-3xl font-bold mb-3">Why submit a problem?</h2>
             <p className="text-gray-500 max-w-xl mx-auto">
-              Clinical problems aren&apos;t secrets. The bottleneck is finding people with the right skills to help you fix it.
+              You&apos;re not tossing an idea into the void. You&apos;re putting your name on a real problem and inviting the
+              right people to work on it with you.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -107,8 +111,10 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <div className="font-semibold text-sm mb-1">A team comes to you</div>
-              <div className="text-xs text-gray-500">Engineers and designers request to join. You approve.</div>
+              <div className="font-semibold text-sm mb-1">You don&apos;t have to recruit alone</div>
+              <div className="text-xs text-gray-500">
+                People who care about your problem can raise their hand from anywhere. You decide who actually joins.
+              </div>
             </div>
             <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
               <div className="w-9 h-9 rounded-lg bg-mint-50 flex items-center justify-center mb-3">
@@ -121,8 +127,11 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <div className="font-semibold text-sm mb-1">Peer validation</div>
-              <div className="text-xs text-gray-500">Others confirm it exists at their institution too.</div>
+              <div className="font-semibold text-sm mb-1">Proof it&apos;s not just you</div>
+              <div className="text-xs text-gray-500">
+                When others say “we see this too”, you suddenly have a multi-site problem statement instead of a personal
+                annoyance.
+              </div>
             </div>
             <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
               <div className="w-9 h-9 rounded-lg bg-purple-50 flex items-center justify-center mb-3">
@@ -135,8 +144,10 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <div className="font-semibold text-sm mb-1">Permanent credit</div>
-              <div className="text-xs text-gray-500">You&apos;re credited as the Clinical Champion.</div>
+              <div className="font-semibold text-sm mb-1">You get visible credit</div>
+              <div className="text-xs text-gray-500">
+                Your name stays attached as the Clinical Champion. That matters for applications, CVs, and future work.
+              </div>
             </div>
             <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
               <div className="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center mb-3">
@@ -149,17 +160,20 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <div className="font-semibold text-sm mb-1">You control visibility</div>
-              <div className="text-xs text-gray-500">Start private, then publish when ready.</div>
+              <div className="font-semibold text-sm mb-1">You set the pace</div>
+              <div className="text-xs text-gray-500">
+                Start with a small circle, or open it up to the whole community later. You&apos;re in control the whole time.
+              </div>
             </div>
           </div>
 
           <div className="mt-10 bg-brand-950 rounded-2xl p-8 text-center">
             <p className="text-xl sm:text-2xl font-bold text-white mb-2">
-              The alternative? The problem sits in your head, unsolved.
+              The riskiest outcome isn&apos;t idea theft. It&apos;s never getting around to building anything.
             </p>
             <p className="text-brand-300 text-sm max-w-lg mx-auto">
-              The real risk isn&apos;t someone stealing your idea — it&apos;s the problem never getting solved at all.
+              Most of us notice problems on the wards and then move on. Submitting is a small, public way of saying:
+              &quot;This one matters enough that I&apos;m willing to do something about it.&quot;
             </p>
           </div>
         </div>
